@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('forsta-ai'))
+  .filter(a => !a.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Förstå AI" description="AI-litteracitet för alla — vad AI-system faktiskt är, hur de används och hur du använder dem väl.">
+  <div class="container">
+    <h1>Förstå AI</h1>
+    <p>
+      Den här delen förklarar vad AI-system faktiskt är och gör — och varför de har gjort
+      allt annat på den här sajten svårare på kort tid.
+    </p>
+    <p>
+      AI är inte en separat hotkategori. Det är en kraftmultiplikator för allt annat:
+      röstkloning, grammatiskt perfekta nätfiskemail, syntetiska personas i koordinerade
+      påverkanskampanjer, algoritmisk förstärkning av desinformation. Den här delen ger
+      den strukturella förklaringen.
+    </p>
+
+    {articles.length > 0 ? (
+      <ul class="article-list">
+        {articles.map(article => (
+          <li>
+            <a href={`/forsta-ai/${article.slug}`}>{article.data.title}</a>
+            <p class="description">{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p style="margin-top: 2rem; color: #555;"><em>Artiklarna publiceras löpande. Kom tillbaka snart.</em></p>
+    )}
+  </div>
+</Base>

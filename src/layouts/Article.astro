@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  section: string;
+  sectionLabel: string;
+  sectionHref: string;
+  prev?: { title: string; href: string } | null;
+  next?: { title: string; href: string } | null;
+}
+
+const { title, description, section, sectionLabel, sectionHref, prev, next } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="container">
+    <div class="article-header">
+      <div class="article-section-label">
+        <a href={sectionHref} style="color: var(--color-accent); text-decoration: none;">{sectionLabel}</a>
+      </div>
+      <h1>{title}</h1>
+    </div>
+    <div class="article-body">
+      <slot />
+    </div>
+    <nav class="article-nav" aria-label="Artikel-navigation">
+      <span>
+        {prev && <a href={prev.href}>← {prev.title}</a>}
+      </span>
+      <span>
+        {next && <a href={next.href}>{next.title} →</a>}
+      </span>
+    </nav>
+  </div>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('skydda-dig'))
+  .filter(a => !a.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Skydda dig" description="Cyberbrott, bedrägerier och social manipulation — hur hoten fungerar och hur du känner igen dem.">
+  <div class="container">
+    <h1>Skydda dig</h1>
+    <p>
+      Den här delen handlar om personlig ekonomisk och digital säkerhet. Hoten riktar sig mot
+      dina pengar, dina konton och din identitet.
+    </p>
+    <p>
+      Varje sida är fristående och kan läsas i valfri ordning — de flesta som landar här
+      kommer via en sökmotor eller en delad länk, inte från startsidan. Men ordningen nedan
+      går från det fysiskt konkreta till det psykologiskt sofistikerade, och det är en
+      användbar resa att göra åtminstone en gång.
+    </p>
+
+    {articles.length > 0 ? (
+      <ul class="article-list">
+        {articles.map(article => (
+          <li>
+            <a href={`/skydda-dig/${article.slug}`}>{article.data.title}</a>
+            <p class="description">{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p style="margin-top: 2rem; color: #555;"><em>Artiklarna publiceras löpande. Kom tillbaka snart.</em></p>
+    )}
+  </div>
+</Base>

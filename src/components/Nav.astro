@@ -1,0 +1,29 @@
+---
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+
+const links = [
+  { href: '/skydda-dig', label: 'Skydda dig' },
+  { href: '/tank-kritiskt', label: 'Tänk kritiskt' },
+  { href: '/forsta-ai', label: 'Förstå AI' },
+  { href: '/verktygsladan', label: 'Verktygslådan' },
+  { href: '/om-sajten', label: 'Om sajten' },
+];
+---
+
+<nav aria-label="Huvudnavigation">
+  <ul class="site-nav">
+    {links.map(link => (
+      <li>
+        <a
+          href={link.href}
+          aria-current={currentPath.startsWith(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

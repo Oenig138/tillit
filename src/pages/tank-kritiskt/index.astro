@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('tank-kritiskt'))
+  .filter(a => !a.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Tänk kritiskt" description="Propaganda, desinformation och mediepåverkan — verktygen för att navigera informationsmiljön med omdöme.">
+  <div class="container">
+    <h1>Tänk kritiskt</h1>
+    <p>
+      Den här delen handlar om politisk och samhällelig informationsresiliens. Hoten riktar sig
+      mot din bild av verkligheten och ditt politiska omdöme.
+    </p>
+    <p>
+      Sidorna gynnas av att läsas i följd — de rör sig från konkreta kommunikationstekniker
+      till strukturell förståelse av hur informationsmiljön är uppbyggd. Men varje sida
+      fungerar också som en fristående resurs.
+    </p>
+
+    {articles.length > 0 ? (
+      <ul class="article-list">
+        {articles.map(article => (
+          <li>
+            <a href={`/tank-kritiskt/${article.slug}`}>{article.data.title}</a>
+            <p class="description">{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p style="margin-top: 2rem; color: #555;"><em>Artiklarna publiceras löpande. Kom tillbaka snart.</em></p>
+    )}
+  </div>
+</Base>

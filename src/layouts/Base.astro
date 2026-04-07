@@ -1,0 +1,41 @@
+---
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Tillit är inte naivitet. Det är en färdighet.' } = Astro.props;
+const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} — TILLIT`;
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="site-logo">TILLIT</a>
+        <Nav currentPath={Astro.url.pathname} />
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>tillit.se — av Mattias Irving, journalist och kommunikatör.</p>
+      </div>
+    </footer>
+  </body>
+</html>
