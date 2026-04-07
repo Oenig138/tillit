@@ -2,7 +2,7 @@
 title: "Algoritmiska informationsmiljöer"
 section: "tank-kritiskt"
 order: 7
-description: "Engagement-optimering som affärsmodell — inte en konspiration, utan en arkitektur."
+description: "Engagement-optimering som affärsmodell. Inte en konspiration, utan en arkitektur."
 infografik: "algoritmiska-miljoer.png"
 draft: true
 lastUpdated: 2026-04-07

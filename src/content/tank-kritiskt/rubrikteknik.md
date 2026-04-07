@@ -2,7 +2,7 @@
 title: "Rubrikteknik och klickbete"
 section: "tank-kritiskt"
 order: 1
-description: "A/B-testad emotionell aktivering som redaktionell standard — och klyftan mellan rubrik och innehåll."
+description: "A/B-testad emotionell aktivering som redaktionell standard, och klyftan mellan rubrik och innehåll."
 infografik: "rubrikteknik.png"
 draft: true
 lastUpdated: 2026-04-07

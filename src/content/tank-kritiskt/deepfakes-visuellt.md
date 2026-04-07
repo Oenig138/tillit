@@ -2,7 +2,7 @@
 title: "Deepfakes och manipulerat visuellt material"
 section: "tank-kritiskt"
 order: 6
-description: "Verifieringsverktyg — och lögnardividenden: deepfakes gör det lättare att avfärda äkta material som förfalskat."
+description: "Verifieringsverktyg, och en oväntad bieffekt: deepfakes gör det lättare att avfärda äkta material som förfalskat."
 infografik: "deepfakes-visuellt.png"
 draft: true
 lastUpdated: 2026-04-07

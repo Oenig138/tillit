@@ -8,7 +8,14 @@ interface Props {
 }
 
 const { title, description = 'Tillit är inte naivitet. Det är en färdighet.' } = Astro.props;
-const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} — TILLIT`;
+const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} | TILLIT`;
+
+const path = Astro.url.pathname;
+const ogSlug = path.startsWith('/skydda-dig')  ? 'skydda-dig'
+             : path.startsWith('/tank-kritiskt') ? 'tank-kritiskt'
+             : path.startsWith('/forsta-ai')     ? 'forsta-ai'
+             : 'default';
+const ogImage = `${Astro.site}og/${ogSlug}.png`;
 ---
 
 <!doctype html>
@@ -24,14 +31,18 @@ const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} — TILLIT`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TILLIT" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <header class="site-header">
       <div class="container">
-        <a href="/" class="site-logo" aria-label="TILLIT — startsida">
+        <a href="/" class="site-logo" aria-label="TILLIT, startsida">
           <div class="logo-wordmark">
             <span class="logo-text" aria-hidden="true">TILLIT</span>
             <span class="logo-mirror-line" aria-hidden="true"></span>
@@ -48,7 +59,7 @@ const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} — TILLIT`;
 
     <footer class="site-footer">
       <div class="container">
-        <p>tillit.se — av Mattias Irving, journalist och kommunikatör.</p>
+        <p>tillit.se | Mattias Irving, journalist och kommunikatör.</p>
       </div>
     </footer>
   </body>

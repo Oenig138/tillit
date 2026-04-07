@@ -2,7 +2,7 @@
 title: "Desinformation och misinformation"
 section: "tank-kritiskt"
 order: 4
-description: "Distinktionen som förändrar vad man gör åt det — och Brandolinis lag om varför debunkning har strukturella gränser."
+description: "Distinktionen som förändrar vad man gör åt det, och Brandolinis lag om varför debunkning har strukturella gränser."
 infografik: "desinformation.png"
 draft: true
 lastUpdated: 2026-04-07
