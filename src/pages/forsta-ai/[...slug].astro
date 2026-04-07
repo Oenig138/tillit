@@ -1,0 +1,33 @@
+---
+import Article from '../../layouts/Article.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = (await getCollection('forsta-ai'))
+    .sort((a, b) => a.data.order - b.data.order);
+
+  return articles.map((article, i) => ({
+    params: { slug: article.slug },
+    props: {
+      article,
+      prev: i > 0 ? { title: articles[i - 1].data.title, href: `/forsta-ai/${articles[i - 1].slug}` } : null,
+      next: i < articles.length - 1 ? { title: articles[i + 1].data.title, href: `/forsta-ai/${articles[i + 1].slug}` } : null,
+    },
+  }));
+}
+
+const { article, prev, next } = Astro.props;
+const { Content } = await article.render();
+---
+
+<Article
+  title={article.data.title}
+  description={article.data.description}
+  section="forsta-ai"
+  sectionLabel="Förstå AI"
+  sectionHref="/forsta-ai"
+  prev={prev}
+  next={next}
+>
+  <Content />
+</Article>
