@@ -1,5 +1,8 @@
+irving-tillit-designdoc.md
 node_modules/
 dist/
+fonts-demo/
+tillit-design-demo.html
 .astro/
 
 .claude/

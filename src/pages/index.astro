@@ -6,33 +6,38 @@ import SectionCard from '../components/SectionCard.astro';
 <Base title="TILLIT" description="Tillit är inte naivitet. Det är en färdighet. En sajt om informerad tillit i det digitala samhället.">
   <div class="container">
     <div class="hero">
-      <h1>TILLIT</h1>
-      <p class="tagline">Tillit är inte naivitet. Det är en färdighet.</p>
+      <p class="hero-kicker">Om informerad tillit i det digitala samhället</p>
+      <h1>Tillit är inte naivitet. <em>Det är en färdighet.</em></h1>
       <p>
         Den här sajten handlar om hur digital skada egentligen fungerar — och hur du
         skyddar dig mot den. Inte genom att bli rädd, utan genom att förstå. Varje sida
         ger dig ett konkret verktyg du kan använda direkt.
       </p>
     </div>
+  </div>
 
-    <section aria-label="Sajtens tre delar">
+  <section aria-label="Sajtens tre delar">
+    <div class="container container--wide">
       <div class="section-cards">
         <SectionCard
           href="/skydda-dig"
+          number="BEN 1"
           title="Skydda dig"
           description="Bedrägerier, nätfiske och social manipulation. Hur hoten fungerar — och hur du känner igen dem innan de når fram."
         />
         <SectionCard
           href="/tank-kritiskt"
+          number="BEN 2"
           title="Tänk kritiskt"
           description="Propaganda, desinformation och algoritmiska informationsmiljöer. Verktygen för att navigera dem med omdöme."
         />
         <SectionCard
           href="/forsta-ai"
+          number="BEN 3"
           title="Förstå AI"
           description="Vad AI-system faktiskt är och gör — och varför de har gjort allt annat på den här sajten svårare på kort tid."
         />
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

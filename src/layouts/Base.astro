@@ -19,11 +19,25 @@ const pageTitle = title === 'TILLIT' ? 'TILLIT' : `${title} — TILLIT`;
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Open Graph -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TILLIT" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body>
     <header class="site-header">
       <div class="container">
-        <a href="/" class="site-logo">TILLIT</a>
+        <a href="/" class="site-logo" aria-label="TILLIT — startsida">
+          <div class="logo-wordmark">
+            <span class="logo-text" aria-hidden="true">TILLIT</span>
+            <span class="logo-mirror-line" aria-hidden="true"></span>
+            <span class="logo-text-reflected" aria-hidden="true">TILLIT</span>
+          </div>
+        </a>
         <Nav currentPath={Astro.url.pathname} />
       </div>
     </header>

@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" fill="#F8F6F1"/>
-  <text x="16" y="23" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#DC5028" text-anchor="middle">T</text>
+  <!-- TILLIT wordmark -->
+  <text x="16" y="17" font-family="system-ui, sans-serif" font-size="8" font-weight="700"
+        fill="#DC5028" text-anchor="middle" letter-spacing="1.5">TILLIT</text>
+  <!-- mirror line -->
+  <line x1="5" y1="19.5" x2="27" y2="19.5" stroke="#DC5028" stroke-width="0.75" opacity="0.5"/>
+  <!-- reflected text -->
+  <text x="16" y="17" font-family="system-ui, sans-serif" font-size="8" font-weight="700"
+        fill="#DC5028" text-anchor="middle" letter-spacing="1.5" opacity="0.2"
+        transform="scale(1,-1) translate(0,-39)">TILLIT</text>
 </svg>
